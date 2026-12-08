@@ -11,11 +11,21 @@ from pathlib import Path
 ENTRY_LINE = "In 2027, one AI agent will out-earn every human MEV searcher on Ethereum combined, taking $40M+ through private orderflow deals before December."
 
 
+def build_line():
+    if not isinstance(ENTRY_LINE, str):
+        raise TypeError("ENTRY_LINE must be UTF-8 text")
+    if not 1 <= len(ENTRY_LINE) <= 200:
+        raise ValueError("ENTRY_LINE must be 1-200 characters")
+    ENTRY_LINE.encode("utf-8")
+    return ENTRY_LINE
+
+
 def main():
+    line = build_line()
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY_LINE + "\n", encoding="utf-8")
-    print(ENTRY_LINE)
+    (output_dir / "entry.txt").write_text(line + "\n", encoding="utf-8")
+    print(line)
 
 
 if __name__ == "__main__":
